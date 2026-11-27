@@ -9,23 +9,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #0F1419;
-    --surface: #171D26;
-    --surface-2: #1E2630;
-    --surface-3: #242E3A;
-    --border: #2B3441;
-    --text: #E7ECF2;
-    --text-muted: #8FA0B3;
-    --text-dim: #5C6B7D;
-    --amber: #0B6ECF;
-    --amber-dim: #123A63;
-    --green: #3FBF7F;
-    --green-dim: #163826;
-    --red: #E5555A;
-    --red-dim: #3A1E20;
-    --blue: #4C8DFF;
-    --blue-dim: #1A2740;
-    --radius: 10px;
+    --bg: #F3F6FB;
+    --surface: #FFFFFF;
+    --surface-2: #F7F9FC;
+    --surface-3: #EDF2F8;
+    --border: #E2E8F0;
+    --text: #192638;
+    --text-muted: #5F6F83;
+    --text-dim: #8491A3;
+    --amber: #2563EB;
+    --amber-dim: #EAF1FF;
+    --green: #168458;
+    --green-dim: #E7F5EE;
+    --red: #C83B4B;
+    --red-dim: #FCEAEC;
+    --blue: #3478D4;
+    --blue-dim: #EAF2FC;
+    --radius: 14px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
@@ -224,6 +224,10 @@
   }
   .search-bar input:focus, .search-bar select:focus{ border-color:var(--amber); }
   .search-bar input{ flex:1; min-width:180px; }
+  .monitor-toggle{ width:16px; height:16px; accent-color:var(--amber); cursor:pointer; }
+  .report-table-wrap{ overflow:auto; }
+  .report-count-input{ width:110px; background:var(--surface-2); border:1px solid var(--border); color:var(--text); padding:8px 10px; border-radius:7px; }
+  #printArea{ display:none; }
 
   .toast{
     position:fixed; bottom:24px; right:24px; background:var(--surface-3);
@@ -247,6 +251,20 @@
     .form-grid{ grid-template-columns:1fr; }
     .sidebar{ position:fixed; z-index:50; transform:translateX(-100%); transition:.2s; }
     .sidebar.open{ transform:translateX(0); }
+  }
+  @media print{
+    @page{ size:A4 portrait; margin:15mm; }
+    body.printing-stock-report > *{ display:none !important; }
+    body.printing-stock-report #printArea{ display:block !important; color:#111; font:12px Arial,sans-serif; }
+    #printArea h1{ font-size:20px; margin-bottom:5px; }
+    #printArea .print-subtitle{ color:#444; margin-bottom:18px; }
+    #printArea .print-meta{ display:grid; grid-template-columns:1fr 1fr; gap:7px 20px; margin-bottom:16px; }
+    #printArea table{ width:100%; border-collapse:collapse; font-size:11px; }
+    #printArea th,#printArea td{ border:1px solid #999; padding:7px; color:#111; text-align:left; }
+    #printArea th{ background:#eee; }
+    #printArea .print-notes{ margin-top:14px; white-space:pre-wrap; }
+    #printArea .print-signatures{ display:grid; grid-template-columns:1fr 1fr; gap:50px; margin-top:50px; text-align:center; }
+    #printArea .signature-line{ border-top:1px solid #333; padding-top:7px; }
   }
   .ts-wrapper.single .ts-control{
     height:52px;
@@ -626,6 +644,134 @@ transform:scale(1);
     color:#586779;
     font-size:13px;
 }
+
+body{background:var(--bg);color:var(--text);font-size:14px;}
+.app{background:var(--bg);}
+.sidebar{width:252px;background:#14243A;border:0;color:#F8FAFC;box-shadow:4px 0 24px rgba(20,36,58,.08);}
+.brand{padding:24px 22px 20px;border-color:rgba(255,255,255,.09);}
+.brand-mark{color:#fff;font-size:19px;}
+.brand-sub,.nav-label,.sidebar-foot{color:#98A9BF;}
+nav{padding:18px 14px;}
+.nav-label{padding:16px 12px 8px;font-size:10px;letter-spacing:1.2px;}
+.nav-item{min-height:42px;padding:10px 12px;border-radius:9px;color:#C0CCDA;font-size:13px;}
+.nav-item:hover{background:rgba(255,255,255,.07);color:#fff;}
+.nav-item.active{color:#C5DAFF;background:rgba(62,121,221,.2);border-color:rgba(119,163,235,.16);}
+.sidebar-foot{border-color:rgba(255,255,255,.09);line-height:1.6;}
+main{min-height:100vh;}
+.topbar{padding:17px 30px;background:rgba(255,255,255,.92);border-color:var(--border);box-shadow:0 3px 14px rgba(21,42,72,.035);}
+.topbar h1{font-size:19px;color:var(--text);}
+.topbar .desc{color:var(--text-muted);}
+.today{font-family:'Inter',sans-serif;color:var(--text-muted);font-size:12px;}
+.page{padding:28px 30px 56px;max-width:1600px;margin:0 auto;}
+.btn{border-radius:9px;background:#fff;color:var(--text);border-color:var(--border);padding:9px 14px;font-size:12.5px;box-shadow:0 1px 2px rgba(20,36,58,.04);}
+.btn:hover{background:#F5F8FC;border-color:#CAD5E3;}
+.btn-primary{background:var(--amber);border-color:var(--amber);color:#fff;}
+.btn-primary:hover{background:#1D4ED8;border-color:#1D4ED8;color:#fff;}
+.btn-in{background:#EAF2FC;border-color:#D7E5F8;color:#2763A7;}
+.btn-out{background:#FFF5E7;border-color:#F4E3C5;color:#A85B08;}
+.btn-danger{background:#C83B4B;color:#fff;}
+.btn-danger:hover{background:#AC2D3C;color:#fff;}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 5px 20px rgba(24,46,76,.045);margin-bottom:20px;}
+.panel-head{padding:17px 20px;border-color:var(--border);gap:14px;flex-wrap:wrap;}
+.panel-head h3{font-size:14px;color:var(--text);}
+.panel-head .sub{font-size:11.5px;color:var(--text-dim);line-height:1.5;}
+.panel-body{overflow-x:auto;}
+th{position:sticky;top:0;background:#F7F9FC;color:#78869A;font-size:10px;letter-spacing:.7px;padding:11px 16px;}
+td{padding:12px 16px;color:var(--text);border-color:#EDF1F6;}
+tbody tr:hover{background:#F7FAFE;}
+.muted{color:var(--text-muted);}
+.stat-grid{gap:16px;margin-bottom:20px;}
+.stat-card{border:1px solid var(--border);border-radius:13px;box-shadow:0 4px 16px rgba(24,46,76,.04);padding:20px;background:#fff;}
+.stat-card .num{font-size:27px;color:var(--text);}
+.stat-card .lbl{font-size:11.5px;color:var(--text-muted);}
+.stat-card .accent{width:4px;border-radius:0 4px 4px 0;}
+.two-col{gap:18px;}
+.field label{color:var(--text-muted);font-size:11px;}
+.field input,.field select,.field textarea,.search-bar input,.search-bar select,.report-count-input{
+  background:#fff;border:1px solid #DDE5EF;color:var(--text);border-radius:8px;
+}
+.field input:focus,.field select:focus,.field textarea:focus,.search-bar input:focus,.search-bar select:focus{border-color:#80A8F4;box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.form-actions{border-color:var(--border);}
+.search-bar{border-color:var(--border);}
+.badge-aman{background:#E7F5EE;color:#157A50;}
+.badge-pesan{background:#FCEAEC;color:#B52D3C;}
+.badge-di-gudang{background:#EAF2FC;color:#285F9D;}
+.badge-keluar{background:#EEF1F5;color:#657386;}
+.plate{border-color:#AFC8F5;color:#255A9C;background:#EFF5FF;}
+.nav-badge{background:#FCEAEC;color:#B52D3C;}
+.toast{background:#fff;color:var(--text);border-color:var(--border);box-shadow:0 12px 35px rgba(24,46,76,.14);}
+.modal{background:#fff;border-color:var(--border);box-shadow:0 25px 60px rgba(20,36,58,.2);}
+.modal-header,.modal-footer{border-color:var(--border);}
+.modal-body label{color:var(--text-muted);}
+.modal-body input{border-color:#DDE5EF;background:#fff;color:var(--text);}
+.modal-close{color:var(--text-muted);}
+.loading-overlay{background:rgba(243,246,251,.78);}
+.loading-box{background:#fff;border-color:var(--border);box-shadow:0 20px 50px rgba(24,46,76,.14);}
+.loading-box p{color:var(--text-muted);}
+.loader{border-color:#E2E8F0;border-top-color:var(--amber);}
+.dashboard-welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;margin-bottom:18px;border-radius:14px;background:linear-gradient(115deg,#183A67,#2458A6);color:#fff;box-shadow:0 10px 25px rgba(27,69,126,.16);}
+.dashboard-welcome h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;}
+.dashboard-welcome p{font-size:12px;color:#D0DDF1;}
+.dashboard-eyebrow{font-size:9.5px;letter-spacing:1.3px;font-weight:700;color:#AFC8EE;text-transform:uppercase;}
+.dashboard-welcome .btn{background:#fff;color:#214E8C;border-color:#fff;white-space:nowrap;}
+.dashboard-report-banner{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--border);border-radius:13px;padding:16px 19px;margin-bottom:20px;}
+.schedule-indicator{width:38px;height:38px;display:grid;place-items:center;flex:0 0 auto;background:#EAF2FC;color:#2563EB;border-radius:11px;font-size:18px;}
+.dashboard-report-copy{flex:1;min-width:0;}
+.dashboard-report-copy strong{display:block;font-size:12.5px;margin-bottom:3px;}
+.dashboard-report-copy span{font-size:11.5px;color:var(--text-muted);}
+.report-schedule-box{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 20px;margin-bottom:18px;background:#EFF5FF;border:1px solid #DCE8FB;border-radius:12px;}
+.report-schedule-copy strong{display:block;font-size:13px;margin-bottom:4px;}
+.report-schedule-copy span{color:#516780;font-size:11.5px;line-height:1.5;}
+.report-schedule-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.report-schedule-controls label{font-size:11px;font-weight:600;color:#52677F;}
+.report-schedule-controls select{min-width:150px;padding:9px 11px;background:#fff;border:1px solid #D3E0F2;border-radius:8px;color:var(--text);}
+.report-status-pill{font-size:10px;font-weight:700;border-radius:99px;padding:5px 9px;background:#FFF3D7;color:#9A6500;white-space:nowrap;}
+.report-status-pill.done{background:#E5F5EC;color:#16764E;}
+.tracked-manager[hidden]{display:none!important;}
+.tracked-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--border);}
+.tracked-toolbar input,.tracked-toolbar select{min-height:38px;padding:8px 11px;background:#fff;border:1px solid #DDE5EF;border-radius:8px;color:var(--text);}
+.tracked-toolbar input{flex:1;min-width:210px;}
+.tracked-count{margin-right:auto;color:var(--text-muted);font-size:11.5px;}
+.tracked-toggle{width:16px;height:16px;accent-color:var(--amber);cursor:pointer;}
+.report-item-location{margin-top:3px;color:var(--text-dim);font-size:10.5px;}
+.btn:disabled{opacity:.52;cursor:not-allowed;box-shadow:none;}
+button[hidden]{display:none!important;}
+.ts-control{background:#fff!important;border:1px solid #DDE5EF!important;color:var(--text)!important;border-radius:8px!important;}
+.ts-control input{color:var(--text)!important;}
+.ts-control input::placeholder{color:var(--text-dim)!important;}
+.panel-head>input[type="date"]{padding:8px 10px;border:1px solid #DDE5EF;border-radius:8px;background:#fff;color:var(--text);}
+.mobile-nav-toggle{display:none;}
+.nav-backdrop{display:none;}
+@media(max-width:900px){
+  .sidebar{position:fixed;inset:0 auto 0 0;height:100dvh;z-index:60;transform:translateX(-105%);transition:transform .22s ease;}
+  .sidebar.open{transform:translateX(0);}
+  .nav-backdrop.show{display:block;position:fixed;inset:0;background:rgba(13,25,42,.35);backdrop-filter:blur(2px);z-index:55;}
+  .mobile-nav-toggle{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:10px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font-size:18px;cursor:pointer;}
+  .topbar{padding:13px 18px;}
+  .topbar-title{display:flex;align-items:center;}
+  .page{padding:20px 18px 40px;}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .dashboard-welcome{align-items:flex-start;}
+}
+@media(max-width:560px){
+  .topbar{padding:12px 14px;}
+  .topbar h1{font-size:17px;}
+  .topbar .desc{font-size:11px;}
+  .today{display:none;}
+  .page{padding:16px 12px 32px;}
+  .stat-grid{gap:10px;}
+  .stat-card{padding:15px 14px;}
+  .stat-card .num{font-size:23px;}
+  .dashboard-welcome{padding:19px;flex-direction:column;}
+  .dashboard-welcome h2{font-size:17px;}
+  .dashboard-report-banner,.report-schedule-box{align-items:flex-start;flex-wrap:wrap;}
+  .dashboard-report-banner .btn{width:100%;justify-content:center;}
+  .report-schedule-controls{width:100%;}
+  .report-schedule-controls select{flex:1;}
+  .panel-head{padding:15px;}
+  .form-grid{padding:15px;gap:12px;}
+  .form-actions{padding:13px 15px;flex-wrap:wrap;}
+}
 </style>
 </head>
 <body>
@@ -670,6 +816,10 @@ transform:scale(1);
         <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21V9M6 13l6-6 6 6M4 3h16"/></svg></span>
         Input Barang Keluar
       </div>
+      <div class="nav-item" data-page="report">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        Report Stok Harian
+      </div>
       <div class="nav-label">Data Master</div>
       <div class="nav-item" data-page="unit">
         <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="15" height="9" rx="1.5"/><path d="M17 11h3l2 3v3h-5"/><circle cx="7" cy="18.5" r="1.6"/><circle cx="17.5" cy="18.5" r="1.6"/></svg></span>
@@ -687,13 +837,17 @@ transform:scale(1);
     </nav>
     <div class="sidebar-foot">Data tersimpan &amp; dibagikan untuk seluruh tim gudang.</div>
   </div>
+  <div class="nav-backdrop" id="navBackdrop"></div>
 
   <!-- MAIN -->
   <main>
     <div class="topbar">
-      <div>
-        <h1 id="pageTitle">Dashboard</h1>
-        <div class="desc" id="pageDesc">Ringkasan kondisi gudang hari ini</div>
+      <div class="topbar-title">
+        <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <div class="desc" id="pageDesc">Ringkasan kondisi gudang hari ini</div>
+        </div>
       </div>
       <div class="topbar-right">
         <div class="today" id="todayDate"></div>
@@ -702,6 +856,23 @@ transform:scale(1);
 
     <!-- ===================== DASHBOARD ===================== -->
     <div class="page active" id="page-dashboard">
+      <div class="dashboard-welcome">
+        <div>
+          <div class="dashboard-eyebrow">SIGUDANG · OPERASIONAL</div>
+          <h2>Kontrol barang penting, lebih sederhana.</h2>
+          <p>Pantau stok, selesaikan pemeriksaan, dan tindak lanjuti barang yang perlu dipesan.</p>
+        </div>
+        <button class="btn" type="button" onclick="goToPage('report')">Buat report stok →</button>
+      </div>
+      <div class="dashboard-report-banner">
+        <div class="schedule-indicator">✓</div>
+        <div class="dashboard-report-copy">
+          <strong id="dashboardReportTitle">Jadwal pengecekan stok</strong>
+          <span id="dashboardReportText">Memuat jadwal report...</span>
+        </div>
+        <span class="report-status-pill" id="dashboardReportStatus">Memuat</span>
+        <button class="btn" type="button" onclick="goToPage('report')">Lihat jadwal</button>
+      </div>
       <div class="stat-grid">
         <div class="stat-card"><div class="accent" style="background:var(--amber)"></div>
           <div class="num" id="statTotalItem">0</div><div class="lbl">Total jenis barang</div></div>
@@ -887,6 +1058,107 @@ transform:scale(1);
       </div>
     </div>
 
+    <!-- ===================== REPORT STOK HARIAN ===================== -->
+    <div class="page" id="page-report">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Pemeriksaan Stok</h3>
+            <div class="sub">Isi hasil hitung fisik barang yang masuk daftar pantauan.</div>
+          </div>
+          <button class="btn" type="button" id="btnToggleTrackedItems" aria-expanded="false">Atur barang pantauan</button>
+        </div>
+        <div class="report-schedule-box">
+          <div class="report-schedule-copy">
+            <strong id="reportScheduleTitle">Jadwal pengecekan</strong>
+            <span id="reportScheduleText">Laporan pembukaan menentukan jadwal pengecekan berikutnya.</span>
+          </div>
+          <div class="report-schedule-controls">
+            <label for="reportFrequency">Frekuensi</label>
+            <select id="reportFrequency">
+              <option value="1">Setiap hari</option>
+              <option value="3">Setiap 3 hari</option>
+            </select>
+          </div>
+        </div>
+        <form id="formStockReport">
+          <div class="form-grid">
+            <div class="field">
+              <label for="reportDate">Tanggal</label>
+              <input type="date" id="reportDate" required>
+            </div>
+            <div class="field">
+              <label for="reportShift">Jenis pengecekan</label>
+              <select id="reportShift" required>
+                <option value="pembukaan">Pembukaan (pagi)</option>
+                <option value="penutupan">Penutupan (sore)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reportOperator">Nama petugas</label>
+              <input type="text" id="reportOperator" maxlength="100" required placeholder="Nama yang melakukan pengecekan">
+            </div>
+            <div class="field">
+              <label for="reportNotes">Catatan</label>
+              <input type="text" id="reportNotes" maxlength="500" placeholder="Opsional — mis. ada barang rusak / belum ditemukan">
+            </div>
+          </div>
+          <div class="report-table-wrap">
+            <table>
+              <thead>
+                <tr><th>Kode</th><th>Barang</th><th class="right">Stok Sistem</th><th>Hasil Hitung Fisik</th></tr>
+              </thead>
+              <tbody id="tblReportItems"></tbody>
+            </table>
+          </div>
+          <div class="form-actions" style="align-items:center;justify-content:space-between">
+            <div class="hint" id="reportSlotHint"></div>
+            <button class="btn btn-primary" type="submit" id="btnSaveStockReport">Simpan &amp; Cetak Report</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Barang Pantauan</h3><div class="sub"><span id="trackedItemCount">0</span> barang aktif dalam pemeriksaan</div></div>
+          <button class="btn" type="button" id="btnToggleTrackedItemsSecondary">Kelola daftar</button>
+        </div>
+        <div class="tracked-manager" id="trackedManager" hidden>
+          <div class="tracked-toolbar">
+            <input id="searchTrackedItems" type="search" placeholder="Cari nama atau kode barang...">
+            <select id="filterTrackedCategory" aria-label="Filter kategori barang">
+              <option value="">Semua kategori</option>
+            </select>
+            <span class="tracked-count" id="trackedResultsCount">0 barang</span>
+            <button class="btn" type="button" id="selectPriorityTracked">Pilih stok prioritas</button>
+            <button class="btn" type="button" id="selectFilteredTracked">Pilih hasil</button>
+            <button class="btn" type="button" id="clearFilteredTracked">Kosongkan hasil</button>
+          </div>
+          <div class="panel-body">
+            <table>
+              <thead><tr><th>Pantau</th><th>Kode</th><th>Nama Barang</th><th>Kategori</th><th>Lokasi</th><th class="right">Stok Saat Ini</th></tr></thead>
+              <tbody id="tblTrackedItems"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Riwayat Report</h3><div class="sub">Pilih tanggal untuk melihat dan mencetak report yang tersimpan</div></div>
+          <input type="date" id="filterReportDate" aria-label="Filter tanggal report">
+        </div>
+        <div class="panel-body">
+          <table>
+            <thead>
+              <tr><th>Tanggal</th><th>Pengecekan</th><th>Petugas</th><th class="right">Barang</th><th class="right">Selisih</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="tblStockReports"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <!-- ===================== UNIT MASUK / NOMOR NB ===================== -->
     <div class="page" id="page-unit">
       <div class="panel">
@@ -999,6 +1271,7 @@ transform:scale(1);
 </div>
 
 <div class="toast" id="toast"><span id="toastMsg"></span></div>
+<div id="printArea" aria-hidden="true"></div>
 
 <!-- ================= MODAL ================= -->
 
@@ -1141,7 +1414,7 @@ const SEED_UNIT_MASUK = [{"no": 1.0, "customer": "PT Nenggapratama Internusa ", 
 /* =========================================================
    STATE & STORAGE
    ========================================================= */
-let state = { masterBarang: [], unitMasuk: [], barangMasuk: [], barangKeluar: [] };
+let state = { masterBarang: [], unitMasuk: [], barangMasuk: [], barangKeluar: [], laporanStok: [], reportFrequencyDays: 1 };
 
 console.log("window.doc =", window.doc);
 console.log("typeof window.doc =", typeof window.doc);
@@ -1164,6 +1437,12 @@ async function loadState(){
     state.barangKeluar = await window.loadCollection("barang_keluar");
     console.log(state.barangKeluar);
 
+    state.laporanStok = await window.loadCollection("laporan_stok");
+    const reportSettings = await window.getDoc(window.doc(window.db, "settings", "stock_report"));
+    if(reportSettings.exists()){
+        state.reportFrequencyDays = Number(reportSettings.data().frequencyDays) === 3 ? 3 : 1;
+    }
+
 }
 
 /* =========================================================
@@ -1172,6 +1451,9 @@ async function loadState(){
 function fmtNum(n){ if(n===null||n===undefined||isNaN(n)) return '-'; return Number(n).toLocaleString('id-ID'); }
 function fmtDate(d){ if(!d) return '-'; const dt = new Date(d); if(isNaN(dt)) return d; return dt.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}); }
 function todayISO(){ return new Date().toISOString().slice(0,10); }
+function localTodayISO(){ const now=new Date(); return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`; }
+function escapeHtml(value){ return String(value??'').replace(/[&<>"']/g, char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+function formatReportDate(value){ const parts=String(value||'').split('-'); return parts.length===3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : escapeHtml(value||'-'); }
 function uid(){ return 'tx_'+Date.now()+'_'+Math.random().toString(36).slice(2,8); }
 function itemStatus(item){
     const threshold = Number(
@@ -1196,22 +1478,76 @@ function showToast(msg, isErr){
   window._toastTimer = setTimeout(()=> t.classList.remove('show'), 3200);
 }
 function unitIsActive(u){ return !u.tgl_keluar; }
+function dateOrdinal(value){
+  const [year,month,day]=String(value||'').split('-').map(Number);
+  return year&&month&&day ? Date.UTC(year,month-1,day)/86400000 : NaN;
+}
+function ordinalToISO(value){ return new Date(value*86400000).toISOString().slice(0,10); }
+function reportScheduleInfo(){
+  const interval=state.reportFrequencyDays===3?3:1;
+  const today=localTodayISO();
+  const todayOrdinal=dateOrdinal(today);
+  const openingReports=state.laporanStok.filter(report=>report.shift==='pembukaan'&&report.tanggal)
+    .slice().sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
+  const latest=openingReports[0]||null;
+  const nextOrdinal=latest?dateOrdinal(latest.tanggal)+interval:todayOrdinal;
+  const daysUntil=nextOrdinal-todayOrdinal;
+  const openingDone=state.laporanStok.some(report=>report.tanggal===today&&report.shift==='pembukaan');
+  const closingDone=state.laporanStok.some(report=>report.tanggal===today&&report.shift==='penutupan');
+  return {interval,today,nextDate:ordinalToISO(nextOrdinal),daysUntil,latest,openingDone,closingDone,due:daysUntil<=0};
+}
+function reportScheduleCopy(){
+  const schedule=reportScheduleInfo();
+  if(schedule.openingDone&&schedule.closingDone){
+    return {title:'Pemeriksaan hari ini lengkap',text:`Pembukaan dan penutupan sudah dilaporkan. Jadwal berikutnya ${formatReportDate(schedule.nextDate)}.`,status:'Selesai',done:true};
+  }
+  if(schedule.openingDone){
+    return {title:'Pembukaan selesai · penutupan menunggu',text:'Masukkan hasil pengecekan sore untuk melengkapi report hari ini.',status:'Sore menunggu',done:false};
+  }
+  if(schedule.due){
+    const last=schedule.latest?`Terakhir dicek ${formatReportDate(schedule.latest.tanggal)}.`:'Belum ada report pembukaan.';
+    return {title:'Pengecekan stok perlu dilakukan',text:`${last} Frekuensi saat ini setiap ${schedule.interval} hari.`,status:'Perlu dicek',done:false};
+  }
+  return {title:'Belum masuk jadwal pengecekan',text:`Pemeriksaan berikutnya ${formatReportDate(schedule.nextDate)} (dalam ${schedule.daysUntil} hari).`,status:'Terjadwal',done:true};
+}
+function closeMobileNav(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('navBackdrop').classList.remove('show');
+  document.getElementById('mobileNavToggle').setAttribute('aria-expanded','false');
+}
+function updateDashboardReportStatus(){
+  const copy=reportScheduleCopy();
+  document.getElementById('dashboardReportTitle').textContent=copy.title;
+  document.getElementById('dashboardReportText').textContent=copy.text;
+  const badge=document.getElementById('dashboardReportStatus');
+  badge.textContent=copy.status;
+  badge.classList.toggle('done',copy.done);
+}
 
 /* =========================================================
    NAVIGATION
    ========================================================= */
 document.querySelectorAll('.nav-item').forEach(el=>{
-  el.addEventListener('click', ()=> goToPage(el.dataset.page));
+  el.addEventListener('click', ()=>{ goToPage(el.dataset.page); closeMobileNav(); });
 });
+document.getElementById('mobileNavToggle').addEventListener('click',()=>{
+  const open=!document.getElementById('sidebar').classList.contains('open');
+  document.getElementById('sidebar').classList.toggle('open',open);
+  document.getElementById('navBackdrop').classList.toggle('show',open);
+  document.getElementById('mobileNavToggle').setAttribute('aria-expanded',String(open));
+});
+document.getElementById('navBackdrop').addEventListener('click',closeMobileNav);
 const PAGE_META = {
   dashboard: {title:'Dashboard', desc:'Ringkasan kondisi gudang hari ini'},
   masuk: {title:'Input Barang Masuk', desc:'Catat setiap penerimaan barang ke gudang'},
   keluar: {title:'Input Barang Keluar', desc:'Catat barang keluar, terhubung dengan Nomor NB unit'},
+  report: {title:'Report Stok Harian', desc:'Pemeriksaan barang pantauan dan jadwal report'},
   unit: {title:'Unit Masuk (Nomor NB)', desc:'Daftar unit yang tercatat masuk ke perusahaan'},
   barang: {title:'Master Barang', desc:'Seluruh item barang beserta stok berjalan'},
   pesan: {title:'Perlu Dipesan', desc:'Barang yang perlu segera dipesan ulang'},
 };
 function goToPage(page){
+  closeMobileNav();
   document.querySelectorAll('.nav-item').forEach(el=> el.classList.toggle('active', el.dataset.page===page));
   document.querySelectorAll('.page').forEach(el=> el.classList.remove('active'));
   document.getElementById('page-'+page).classList.add('active');
@@ -1220,6 +1556,7 @@ function goToPage(page){
   if(page==='dashboard') renderDashboard();
   if(page==='masuk') renderMasukPage();
   if(page==='keluar') renderKeluarPage();
+  if(page==='report') renderStockReportPage();
   if(page==='unit') renderUnitPage();
   if(page==='barang') renderBarangPage();
   if(page==='pesan') renderPesanPage();
@@ -1241,6 +1578,7 @@ function renderDashboard(){
   document.getElementById('statUnitAktif').textContent = fmtNum(unitAktif);
   document.getElementById('statTransaksiBulan').textContent = fmtNum(txThisMonth);
   document.getElementById('navPesanBadge').textContent = perluPesan.length;
+  updateDashboardReportStatus();
 
   const acts = [
     ...state.barangMasuk.map(t=>({...t, jenis:'Masuk'})),
@@ -1889,7 +2227,7 @@ function renderBarangTable(){
      </button>
 </td>
     </tr>`;
-  }).join('') : `<tr class="empty-row"><td colspan="7">Tidak ada barang yang cocok.</td></tr>`;
+  }).join('') : `<tr class="empty-row"><td colspan="8">Tidak ada barang yang cocok.</td></tr>`;
 }
 document.getElementById('searchBarang').addEventListener('input', renderBarangTable);
 document.getElementById('filterKategori').addEventListener('change', renderBarangTable);
@@ -1911,6 +2249,349 @@ function renderPesanPage(){
       <td class="right mono muted">${fmtNum(i.stok_minimum ?? i.stok_min ?? 0)}</td>
     </tr>`).join('') : `<tr class="empty-row"><td colspan="6">Tidak ada barang yang perlu dipesan saat ini ✓</td></tr>`;
 }
+
+/* =========================================================
+   REPORT STOK HARIAN
+   ========================================================= */
+function monitoredItems(){
+  return state.masterBarang.filter(item=>item.pantau_stok===true)
+    .slice().sort((a,b)=>String(a.nama||'').localeCompare(String(b.nama||'')));
+}
+
+function enteredReportCounts(){
+  const counts={};
+  document.querySelectorAll('[data-count-for]').forEach(input=>{
+    if(input.value!=='') counts[input.dataset.countFor]=input.value;
+  });
+  return counts;
+}
+
+function renderStockReportItems(enteredCounts={}){
+  const items=monitoredItems();
+  document.getElementById('trackedItemCount').textContent=fmtNum(items.length);
+  document.getElementById('tblReportItems').innerHTML = items.length
+    ? items.map(item=>`
+      <tr>
+        <td class="mono">${escapeHtml(item.kode)}</td>
+        <td><strong>${escapeHtml(item.nama)}</strong><div class="report-item-location">${escapeHtml(item.lokasi||'Lokasi belum diatur')}</div></td>
+        <td class="right mono">${fmtNum(item.stok_berjalan)} <span class="muted">${escapeHtml(item.satuan||'')}</span></td>
+        <td><input class="report-count-input" type="number" min="0" step="any" required data-count-for="${escapeHtml(item.id)}" aria-label="Hasil hitung fisik ${escapeHtml(item.nama)}" placeholder="Jumlah" value="${escapeHtml(enteredCounts[item.id]||'')}"></td>
+      </tr>`).join('')
+    : `<tr class="empty-row"><td colspan="4">Belum ada barang pantauan. Gunakan “Atur barang pantauan” untuk memilih barang penting.</td></tr>`;
+}
+
+function renderTrackingManager(){
+  const categorySelect=document.getElementById('filterTrackedCategory');
+  const selectedCategory=categorySelect.value;
+  const categories=[...new Set(state.masterBarang.map(item=>item.kategori).filter(Boolean))].sort();
+  categorySelect.innerHTML='<option value="">Semua kategori</option>'+categories.map(category=>`<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join('');
+  if(categories.includes(selectedCategory)) categorySelect.value=selectedCategory;
+
+  const query=document.getElementById('searchTrackedItems').value.trim().toLowerCase();
+  const category=categorySelect.value;
+  const rows=state.masterBarang.filter(item=>{
+    const matchesQuery=!query||String(item.kode||'').toLowerCase().includes(query)||String(item.nama||'').toLowerCase().includes(query);
+    return matchesQuery&&(!category||item.kategori===category);
+  }).sort((a,b)=>String(a.nama||'').localeCompare(String(b.nama||'')));
+  const tracked=state.masterBarang.filter(item=>item.pantau_stok===true).length;
+  document.getElementById('trackedItemCount').textContent=fmtNum(tracked);
+  document.getElementById('trackedResultsCount').textContent=`${fmtNum(rows.length)} hasil · ${fmtNum(tracked)} dipantau`;
+  document.getElementById('tblTrackedItems').innerHTML=rows.length?rows.map(item=>`
+    <tr>
+      <td><input class="tracked-toggle" type="checkbox" data-track-item="${escapeHtml(item.id)}" aria-label="Pantau ${escapeHtml(item.nama)}" ${item.pantau_stok===true?'checked':''}></td>
+      <td class="mono">${escapeHtml(item.kode)}</td>
+      <td><strong>${escapeHtml(item.nama)}</strong></td>
+      <td class="muted">${escapeHtml(item.kategori||'-')}</td>
+      <td class="muted">${escapeHtml(item.lokasi||'-')}</td>
+      <td class="right mono">${fmtNum(item.stok_berjalan)} ${escapeHtml(item.satuan||'')}</td>
+    </tr>`).join(''):`<tr class="empty-row"><td colspan="6">Barang tidak ditemukan.</td></tr>`;
+}
+
+function setTrackingManagerOpen(open){
+  document.getElementById('trackedManager').hidden=!open;
+  document.getElementById('btnToggleTrackedItems').setAttribute('aria-expanded',String(open));
+  document.getElementById('btnToggleTrackedItemsSecondary').setAttribute('aria-expanded',String(open));
+  document.getElementById('btnToggleTrackedItems').hidden=open;
+  document.getElementById('btnToggleTrackedItemsSecondary').hidden=!open;
+  document.getElementById('btnToggleTrackedItemsSecondary').textContent='Tutup daftar';
+}
+
+async function setTrackingForItems(items,tracked){
+  const changed=items.filter(item=>(item.pantau_stok===true)!==tracked);
+  if(!changed.length){
+    showToast(tracked?'Semua hasil sudah dipantau.':'Tidak ada barang pantauan pada hasil ini.');
+    return;
+  }
+  if(changed.length>499){
+    showToast('Pilih maksimal 499 barang dalam satu perubahan.',true);
+    return;
+  }
+  const previousCounts=enteredReportCounts();
+  const showOverlay=changed.length>1;
+  if(showOverlay) showLoading('Memperbarui daftar','Menyimpan daftar barang pantauan...');
+  try{
+    await window.saveTrackedItemsSelection(changed.map(item=>item.id),tracked);
+    changed.forEach(item=>{item.pantau_stok=tracked;});
+    renderTrackingManager();
+    renderStockReportItems(previousCounts);
+    updateReportSlotAvailability();
+    renderDashboard();
+    showToast(`${changed.length} barang ${tracked?'ditambahkan ke':'dikeluarkan dari'} daftar pantauan.`);
+  }catch(error){
+    console.error(error);
+    showToast('Gagal memperbarui daftar pantauan. Periksa koneksi lalu coba lagi.',true);
+  }finally{
+    if(showOverlay) hideLoading();
+  }
+}
+
+function renderStockReportPage(){
+  const dateInput = document.getElementById('reportDate');
+  const historyDate = document.getElementById('filterReportDate');
+  if(!dateInput.value) dateInput.value = localTodayISO();
+  if(!historyDate.value) historyDate.value = localTodayISO();
+  const openingDoneToday=state.laporanStok.some(report=>report.tanggal===dateInput.value&&report.shift==='pembukaan');
+  const closingDoneToday=state.laporanStok.some(report=>report.tanggal===dateInput.value&&report.shift==='penutupan');
+  if(dateInput.value===localTodayISO()&&openingDoneToday&&!closingDoneToday){
+    document.getElementById('reportShift').value='penutupan';
+  }
+  document.getElementById('reportFrequency').value=String(state.reportFrequencyDays===3?3:1);
+  setTrackingManagerOpen(monitoredItems().length===0);
+  renderTrackingManager();
+  renderStockReportItems();
+  updateReportSchedule();
+  renderStockReportHistory();
+  updateReportSlotAvailability();
+}
+
+function updateReportSchedule(){
+  const copy=reportScheduleCopy();
+  document.getElementById('reportScheduleTitle').textContent=copy.title;
+  document.getElementById('reportScheduleText').textContent=copy.text;
+}
+
+function updateReportSlotAvailability(){
+  const date = document.getElementById('reportDate').value;
+  const shift = document.getElementById('reportShift').value;
+  const existing = state.laporanStok.find(report=>report.tanggal===date && report.shift===shift);
+  const itemCount = monitoredItems().length;
+  const noItems = itemCount===0;
+  const tooManyItems = itemCount>499;
+  const button = document.getElementById('btnSaveStockReport');
+  const hint = document.getElementById('reportSlotHint');
+  button.disabled = noItems || tooManyItems || !!existing;
+  if(noItems){
+    hint.textContent = 'Pilih barang yang ingin dipantau pada panel Barang Pantauan di bawah.';
+  }else if(tooManyItems){
+    hint.textContent = 'Maksimal 499 barang dapat disimpan dalam satu report.';
+  }else if(existing){
+    hint.textContent = 'Report untuk tanggal dan shift ini sudah tersimpan. Gunakan tombol Cetak pada riwayat.';
+  }else{
+    hint.textContent = 'Satu report diperbolehkan untuk setiap tanggal dan shift.';
+  }
+}
+
+function renderStockReportHistory(){
+  const filterDate = document.getElementById('filterReportDate').value;
+  const reports = state.laporanStok
+    .filter(report=>!filterDate || report.tanggal===filterDate)
+    .sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)) || String(b.shift).localeCompare(String(a.shift)));
+  document.getElementById('tblStockReports').innerHTML = reports.length
+    ? reports.map(report=>{
+      const discrepancies = (report.items||[]).filter(item=>Number(item.selisih)!==0).length;
+      return `<tr>
+        <td class="mono">${formatReportDate(report.tanggal)}</td>
+        <td>${report.shift==='pembukaan'?'Pembukaan (pagi)':'Penutupan (sore)'}</td>
+        <td>${escapeHtml(report.petugas||'-')}</td>
+        <td class="right mono">${fmtNum((report.items||[]).length)}</td>
+        <td class="right mono">${fmtNum(discrepancies)}</td>
+        <td><button class="btn small" type="button" data-report-print="${escapeHtml(report.id)}">Cetak</button></td>
+      </tr>`;
+    }).join('')
+    : `<tr class="empty-row"><td colspan="6">Belum ada report pada tanggal ini.</td></tr>`;
+}
+
+function printStockReport(reportId){
+  const report = state.laporanStok.find(item=>item.id===reportId);
+  if(!report) {
+    showToast('Report tidak ditemukan.', true);
+    return;
+  }
+
+  const items = report.items||[];
+  document.getElementById('printArea').innerHTML = `
+    <h1>REPORT STOK HARIAN</h1>
+    <div class="print-subtitle">SIGUDANG — Laporan hasil pengecekan stok fisik barang penting</div>
+    <div class="print-meta">
+      <div><strong>Tanggal:</strong> ${formatReportDate(report.tanggal)}</div>
+      <div><strong>Pengecekan:</strong> ${report.shift==='pembukaan'?'Pembukaan (pagi)':'Penutupan (sore)'}</div>
+      <div><strong>Petugas:</strong> ${escapeHtml(report.petugas||'-')}</div>
+      <div><strong>Waktu input:</strong> ${report.createdAt?escapeHtml(new Date(report.createdAt).toLocaleString('id-ID')):'-'}</div>
+    </div>
+    <table>
+      <thead><tr><th>No.</th><th>Kode</th><th>Nama Barang</th><th>Stok Sistem</th><th>Stok Fisik</th><th>Selisih</th><th>Satuan</th></tr></thead>
+      <tbody>${items.map((item,index)=>{
+        const difference=Number(item.selisih)||0;
+        return `<tr>
+          <td>${index+1}</td>
+          <td>${escapeHtml(item.kode)}</td>
+          <td>${escapeHtml(item.nama)}</td>
+          <td>${fmtNum(item.stok_sistem)}</td>
+          <td>${fmtNum(item.stok_fisik)}</td>
+          <td>${difference>0?'+':''}${fmtNum(difference)}</td>
+          <td>${escapeHtml(item.satuan||'-')}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+    <div class="print-notes"><strong>Catatan:</strong> ${escapeHtml(report.catatan||'-')}</div>
+    <div class="print-notes">Stok utama sistem telah disesuaikan ke hasil hitung fisik pada saat report ini disimpan.</div>
+    <div class="print-signatures">
+      <div><div style="height:55px"></div><div class="signature-line">Petugas: ${escapeHtml(report.petugas||'')}</div></div>
+      <div><div style="height:55px"></div><div class="signature-line">Pemeriksa / Supervisor</div></div>
+    </div>`;
+  document.body.classList.add('printing-stock-report');
+  window.print();
+  document.body.classList.remove('printing-stock-report');
+}
+
+document.getElementById('reportDate').addEventListener('change', updateReportSlotAvailability);
+document.getElementById('reportShift').addEventListener('change', updateReportSlotAvailability);
+document.getElementById('filterReportDate').addEventListener('change', renderStockReportHistory);
+document.getElementById('btnToggleTrackedItems').addEventListener('click',()=>{
+  setTrackingManagerOpen(document.getElementById('trackedManager').hidden);
+});
+document.getElementById('btnToggleTrackedItemsSecondary').addEventListener('click',()=>{
+  setTrackingManagerOpen(document.getElementById('trackedManager').hidden);
+});
+document.getElementById('searchTrackedItems').addEventListener('input',renderTrackingManager);
+document.getElementById('filterTrackedCategory').addEventListener('change',renderTrackingManager);
+document.getElementById('selectPriorityTracked').addEventListener('click',()=>{
+  const priorityItems=state.masterBarang.filter(item=>{
+    const minimum=Number(item.stok_minimum??item.stok_min??0);
+    return minimum>0||itemStatus(item)==='PESAN';
+  });
+  if(!priorityItems.length){
+    showToast('Belum ada barang dengan stok rendah atau batas minimum. Gunakan pencarian untuk memilih barang.',true);
+    return;
+  }
+  setTrackingForItems(priorityItems,true);
+});
+document.getElementById('selectFilteredTracked').addEventListener('click',()=>{
+  const items=Array.from(document.querySelectorAll('#tblTrackedItems [data-track-item]'))
+    .map(input=>state.masterBarang.find(item=>item.id===input.dataset.trackItem)).filter(Boolean);
+  setTrackingForItems(items,true);
+});
+document.getElementById('clearFilteredTracked').addEventListener('click',()=>{
+  const items=Array.from(document.querySelectorAll('#tblTrackedItems [data-track-item]'))
+    .map(input=>state.masterBarang.find(item=>item.id===input.dataset.trackItem)).filter(item=>item&&item.pantau_stok===true);
+  if(!items.length) return;
+  if(!window.confirm(`Keluarkan ${items.length} barang hasil filter dari daftar pantauan?`)) return;
+  setTrackingForItems(items,false);
+});
+document.getElementById('tblTrackedItems').addEventListener('change',async event=>{
+  const toggle=event.target.closest('[data-track-item]');
+  if(!toggle) return;
+  const item=state.masterBarang.find(candidate=>candidate.id===toggle.dataset.trackItem);
+  if(!item) return;
+  toggle.disabled=true;
+  await setTrackingForItems([item],toggle.checked);
+  toggle.checked=item.pantau_stok===true;
+  toggle.disabled=false;
+});
+document.getElementById('reportFrequency').addEventListener('change',async event=>{
+  const select=event.currentTarget;
+  const next=Number(select.value);
+  select.disabled=true;
+  try{
+    await window.saveReportSchedule(next);
+    state.reportFrequencyDays=next;
+    updateReportSchedule();
+    updateDashboardReportStatus();
+    showToast(`Frekuensi pengecekan disimpan: setiap ${next} hari.`);
+  }catch(error){
+    console.error(error);
+    select.value=String(state.reportFrequencyDays);
+    showToast('Gagal menyimpan jadwal pengecekan.',true);
+  }finally{
+    select.disabled=false;
+  }
+});
+document.getElementById('tblStockReports').addEventListener('click', event=>{
+  const button = event.target.closest('[data-report-print]');
+  if(button) printStockReport(button.dataset.reportPrint);
+});
+
+document.getElementById('formStockReport').addEventListener('submit', async event=>{
+  event.preventDefault();
+  const items = monitoredItems();
+  if(!items.length){
+    showToast('Tandai setidaknya satu barang untuk dipantau.', true);
+    return;
+  }
+
+  const counts = {};
+  for(const input of document.querySelectorAll('[data-count-for]')){
+    if(input.value.trim()===''){
+      input.focus();
+      showToast('Isi hasil hitung fisik untuk semua barang yang dipantau.', true);
+      return;
+    }
+    const count = Number(input.value);
+    if(!Number.isFinite(count)||count<0){
+      input.focus();
+      showToast('Hasil hitung harus berupa angka nol atau lebih.', true);
+      return;
+    }
+    counts[input.dataset.countFor] = count;
+  }
+
+  const date = document.getElementById('reportDate').value;
+  const shift = document.getElementById('reportShift').value;
+  const reportId = `${date}_${shift}`;
+  const metadata = {
+    tanggal:date,
+    shift,
+    petugas:document.getElementById('reportOperator').value.trim(),
+    catatan:document.getElementById('reportNotes').value.trim()
+  };
+
+  showLoading('Menyimpan Report Stok','Menyimpan hasil hitung dan menyesuaikan stok sistem...');
+  try{
+    const saved = await window.saveStockReport(reportId, metadata, counts);
+    state.laporanStok.push(saved);
+    for(const snapshot of saved.items){
+      const item = state.masterBarang.find(candidate=>candidate.id===snapshot.id);
+      if(item) item.stok_berjalan = snapshot.stok_fisik;
+    }
+    let nextDate=date;
+    let nextShift=shift==='pembukaan'?'penutupan':'pembukaan';
+    if(date===localTodayISO()&&shift==='penutupan'){
+      nextDate=reportScheduleInfo().nextDate;
+    }
+    document.getElementById('formStockReport').reset();
+    document.getElementById('reportDate').value = nextDate;
+    document.getElementById('reportShift').value = nextShift;
+    document.getElementById('filterReportDate').value = date;
+    renderStockReportPage();
+    renderBarangTable();
+    renderDashboard();
+    renderPesanPage();
+    showToast('Report tersimpan dan stok sistem berhasil disesuaikan.');
+    printStockReport(saved.id);
+  }catch(error){
+    console.error(error);
+    const errorMessages = {
+      REPORT_EXISTS:'Report untuk tanggal dan shift ini sudah tersimpan.',
+      REPORT_ITEM_NOT_MONITORED:'Daftar barang pantau berubah. Muat ulang halaman lalu periksa kembali.',
+      REPORT_TOO_MANY_ITEMS:'Maksimal 499 barang dapat disimpan dalam satu report.',
+      REPORT_INVALID_SYSTEM_STOCK:'Ada stok sistem yang tidak valid. Periksa data barang terlebih dahulu.'
+    };
+    showToast(errorMessages[error.message]||'Gagal menyimpan report stok. Periksa koneksi lalu coba lagi.', true);
+    updateReportSlotAvailability();
+  }finally{
+    hideLoading();
+  }
+});
 
 /* =========================================================
    INIT
